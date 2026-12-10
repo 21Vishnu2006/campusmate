@@ -3,3 +3,4 @@ venv/
 .env-old/
 __pycache__/
 chroma_db/
+*.pyc

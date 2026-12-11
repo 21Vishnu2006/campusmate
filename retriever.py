@@ -10,13 +10,13 @@ _db = Chroma(persist_directory=DB_DIR, embedding_function=_emb)
 
 
 def retrieve(query, k=TOP_K):
-    results = _db.similarity_search_with_relevance_scores(query, k=k)
+    results = _db.similarity_search_with_score(query, k=k)
     out = []
-    for doc, score in results:
+    for doc, dist in results:
         out.append({
             "text": doc.page_content,
             "source": doc.metadata.get("source", "unknown"),
             "page": doc.metadata.get("page", "?"),
-            "score": score,
+            "score": 1 - dist / 2,  # approx cosine similarity
         })
     return out

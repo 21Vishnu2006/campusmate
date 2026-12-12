@@ -1,0 +1,57 @@
+question,expected_keywords,expected_source,type
+What is the minimum attendance required in each course?,75,attendance_policy.pdf,number
+How much attendance do I need to write the end-semester exam?,75,attendance_policy.pdf,number
+How is attendance percentage calculated?,attended;conducted;100,attendance_policy.pdf,procedure
+"If I attended 30 out of 36 sessions, what is my attendance percentage?",83.33,attendance_policy.pdf,number
+Which activities is attendance recorded for?,lecture;tutorial;practical,attendance_policy.pdf,fact
+Whom should I tell if my attendance record is wrong?,course coordinator,attendance_policy.pdf,fact
+I was sick. What should I do to request consideration for my absence?,documents;academic office,attendance_policy.pdf,procedure
+Does submitting a medical certificate guarantee attendance credit?,not,attendance_policy.pdf,fact
+Whom should I contact if I have a shortage of attendance?,class advisor,attendance_policy.pdf,fact
+How early should I reach the examination venue?,30,exam_rules.pdf,number
+What two things must I carry to the exam?,identity card;hall ticket,exam_rules.pdf,fact
+Where should I keep my bag and notes during the exam?,invigilator,exam_rules.pdf,procedure
+What should I check on the question paper?,course code,exam_rules.pdf,fact
+What number must I write on the answer booklet?,register number,exam_rules.pdf,fact
+Name the activities that are prohibited in the exam hall.,copying;impersonation,exam_rules.pdf,fact
+What happens if malpractice is suspected?,investigation;disciplinary,exam_rules.pdf,procedure
+What must I do before leaving the exam hall?,answer booklet,exam_rules.pdf,procedure
+I missed an exam. What should I do?,examination office,exam_rules.pdf,procedure
+Is a re-examination automatic if I miss an exam?,not,exam_rules.pdf,fact
+How many years is the undergraduate engineering programme?,four,regulations_2021.pdf,number
+How many semesters are there in the programme?,eight,regulations_2021.pdf,number
+What are the two parts of course assessment?,internal;end-semester,regulations_2021.pdf,fact
+Who tells students about assessment weightage and dates?,instructor,regulations_2021.pdf,fact
+When must the assessment components be communicated?,beginning;semester,regulations_2021.pdf,fact
+What must a student complete to be considered for the degree?,credit,regulations_2021.pdf,fact
+When are course results published?,evaluation;approval,regulations_2021.pdf,procedure
+How can I register for campus recruitment?,registration form;placement cell,placement_guidelines.pdf,procedure
+What should I keep up to date for placements?,contact;resume,placement_guidelines.pdf,fact
+What factors can affect placement eligibility?,academic record;backlogs,placement_guidelines.pdf,fact
+What details should a resume contain?,education;skills;projects,placement_guidelines.pdf,fact
+What stages can a recruitment process include?,aptitude;interview,placement_guidelines.pdf,fact
+Who decides the final selection process?,employer,placement_guidelines.pdf,fact
+How should I behave during recruitment activities?,time;respectfully,placement_guidelines.pdf,procedure
+What should I do after reading an offer and getting a selection outcome?,inform;placement cell,placement_guidelines.pdf,procedure
+What is the course code for Database Management Systems?,CSE301,syllabus_cse.pdf,fact
+How many credits is Database Management Systems?,3,syllabus_cse.pdf,number
+In which semester is DBMS taught?,III,syllabus_cse.pdf,number
+What does course outcome CO3 cover?,schemas;normalization,syllabus_cse.pdf,fact
+Which unit covers ACID properties?,IV,syllabus_cse.pdf,fact
+What topics are in Unit III?,normal form,syllabus_cse.pdf,fact
+Which normal forms are in the syllabus?,first;second;third,syllabus_cse.pdf,fact
+What recovery topics are in Unit V?,log;backup,syllabus_cse.pdf,fact
+Which unit teaches joins and aggregate functions?,II,syllabus_cse.pdf,fact
+What does Unit I cover?,data models;architecture,syllabus_cse.pdf,fact
+What is the pass mark for a course?,could not find,NONE,out_of_scope
+What CGPA is needed to attend placements?,could not find,NONE,out_of_scope
+How many backlogs are allowed for placements?,could not find,NONE,out_of_scope
+What is the highest salary package offered?,could not find,NONE,out_of_scope
+Which companies visit the campus for recruitment?,could not find,NONE,out_of_scope
+What is the total number of credits needed for the degree?,could not find,NONE,out_of_scope
+What is the duration of the end-semester exam?,could not find,NONE,out_of_scope
+What is the penalty for copying in the exam?,could not find,NONE,out_of_scope
+What is the textbook for Database Management Systems?,could not find,NONE,out_of_scope
+What is the hostel fee?,could not find,NONE,out_of_scope
+What are the library timings?,could not find,NONE,out_of_scope
+Who won the cricket world cup?,could not find,NONE,out_of_scope

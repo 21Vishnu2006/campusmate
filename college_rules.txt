@@ -1,0 +1,6 @@
+College Attendance Rules
+
+1. The minimum attendance requirement is 75%.
+
+2. Students must maintain at least 75% attendance
+to be eligible for examinations.

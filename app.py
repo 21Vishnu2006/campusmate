@@ -1,12 +1,12 @@
 import json
 import os
-
 import streamlit as st
 from pypdf import PdfReader
-
 from agents import answerer_agent
-from orchestrator import run
+from agents import looks_like_injection
+from orchestrator import run, is_vague, log_event
 from retriever import _db  # same database the chatbot searches
+from agents import rewrite_agent
 
 HISTORY_FILE = "chat_history.json"
 GREETINGS = {"hi", "hii", "hello", "hey", "good morning",
@@ -62,6 +62,13 @@ def show_sources(sources):
 def answer_from_pdf(question, name):
     """Answer using only one PDF, without the router, score limit or checker."""
     docs = _db.similarity_search(question, k=3, filter={"source": name})
+   
+    if looks_like_injection(question):
+        log_event({"q": question, "route": "BLOCKED", "pdf": name})
+        return "I can only answer questions about your documents.", []
+    if is_vague(question):
+        return ("Could you ask a more specific question? "
+                "For example: What is the minimum attendance required?"), []
     if not docs:
         return "⚠️ This PDF is not in the database. Upload it again.", []
     chunks = [{"text": d.page_content, "source": d.metadata["source"],
@@ -72,22 +79,29 @@ def answer_from_pdf(question, name):
         best = chunks[0]
         answer = (f"Closest text in the PDF (page {best['page']}):\n\n"
                   + best["text"])
+    log_event({"q": question, "route": "PDF", "pdf": name,
+               "sources": [{"source": c["source"], "page": c["page"]} for c in chunks],
+               "answer": answer})
     return "📄 " + answer, chunks
 
 
 def get_reply(question, pdf=None):
     word = question.lower().strip(" !.?,")
     if word in GREETINGS:
-        return "👋 Hello! I'm CampusMate. Ask me about college rules.", []
+        return "👋 Hello! I'm CampusMate. Ask me about question.", []
     if word in THANKS:
         return "😊 You're welcome. All the best!", []
     if pdf:
         return answer_from_pdf(question, pdf)
-    out = run(question)
+    previous = ""
+    for m in st.session_state.messages:
+        if m.get("role") == "user" and m.get("content") != question:
+            previous = m.get("content", "")
+    out = run(rewrite_agent(question, previous))
     answer = out["answer"]
     if answer.startswith("I could not find"):
         return "🔍 " + answer, []
-    return "✅ " + answer, out["sources"]
+    return " " + answer, out["sources"]
 
 
 st.set_page_config(page_title="CampusMate", page_icon="🎓")

@@ -1,7 +1,28 @@
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Virtual environments
 venv/
+.venv/
 .env-old/
+
+# Python cache
 __pycache__/
-chroma_db/
 *.pyc
+.pytest_cache/
+
+# Chroma database
+chroma_db/
+
+# Private data
 data/raw/
+chat_history.json
+logs.jsonl
+
+# Evaluation outputs
+results_*.csv
+
+# Temporary logs
+*.log

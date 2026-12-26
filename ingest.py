@@ -37,6 +37,7 @@ Chroma.from_documents(
     chunks,
     embeddings,
     persist_directory="chroma_db",
+    collection_metadata={"hnsw:space": "cosine"},
 )
 
 print("Ingestion completed!")
